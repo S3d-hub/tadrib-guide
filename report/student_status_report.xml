@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_tadrib_student_status" model="ir.actions.report">
+        <field name="name">تقرير حالة الطالب</field>
+        <field name="model">tadrib.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tadrib_guide.report_tadrib_student_status_document</field>
+        <field name="report_file">tadrib_guide.report_tadrib_student_status_document</field>
+        <field name="binding_model_id" ref="model_tadrib_student"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'تقرير حالة الطالب - %s' % (object.name or '')</field>
+    </record>
+
+    <template id="report_tadrib_student_status_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.basic_layout">
+
+                    <style>
+                        .page { direction: rtl; font-family: Arial, Tahoma, sans-serif; color: #111827; font-size: 13px; }
+                        .header { background: #4f46e5; color: white; padding: 18px; border-radius: 10px; text-align: center; margin-bottom: 15px; }
+                        .header h1 { margin: 0; font-size: 24px; }
+                        .section { border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 13px; overflow: hidden; }
+                        .section h2 { background: #f3f4f6; margin: 0; padding: 9px 12px; font-size: 16px; border-bottom: 1px solid #e5e7eb; }
+                        .body { padding: 12px; }
+                        table { width: 100%; border-collapse: collapse; }
+                        td, th { padding: 8px; border: 1px solid #e5e7eb; vertical-align: top; }
+                        th { background: #eef2ff; font-weight: bold; }
+                        .label { background: #fafafa; font-weight: bold; width: 22%; }
+                        .badge { display: inline-block; background: #dcfce7; color: #166534; border-radius: 20px; padding: 4px 10px; font-weight: bold; }
+                        .muted { color: #6b7280; }
+                    </style>
+
+                    <div class="page">
+
+                        <div class="header">
+                            <h1>تقرير حالة الطالب</h1>
+                            <p>نظام إرشاد وإدارة التدريب التعاوني</p>
+                        </div>
+
+                        <div class="section">
+                            <h2>بيانات الطالب وحالته</h2>
+                            <div class="body">
+                                <table>
+                                    <tr>
+                                        <td class="label">اسم الطالب</td>
+                                        <td><span t-esc="student.name"/></td>
+                                        <td class="label">الرقم الجامعي</td>
+                                        <td><span t-esc="student.student_number if 'student_number' in student._fields else ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">الجامعة</td>
+                                        <td><span t-esc="student.university_id.name if 'university_id' in student._fields and student.university_id else ''"/></td>
+                                        <td class="label">التخصص</td>
+                                        <td><span t-esc="student.major if 'major' in student._fields else ''"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">حالة الطالب التدريبية</td>
+                                        <td colspan="3">
+                                            <span class="badge" t-esc="student.training_status if 'training_status' in student._fields else 'غير متوفر'"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <t t-set="applications" t-value="student.env['tadrib.training.application'].sudo().search([('student_id', '=', student.id)])"/>
+                        <div class="section">
+                            <h2>طلبات التدريب</h2>
+                            <div class="body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>جهة التدريب</th>
+                                            <th>تاريخ التقديم</th>
+                                            <th>الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-if="not applications">
+                                            <td colspan="3" class="muted">لا توجد طلبات تدريب</td>
+                                        </tr>
+                                        <tr t-foreach="applications" t-as="app">
+                                            <td><span t-esc="app.company_id.name if 'company_id' in app._fields and app.company_id else ''"/></td>
+                                            <td><span t-esc="app.application_date if 'application_date' in app._fields else ''"/></td>
+                                            <td><span t-esc="app.state if 'state' in app._fields else ''"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <t t-set="periods" t-value="student.env['tadrib.training.period'].sudo().search([('student_id', '=', student.id)])"/>
+                        <div class="section">
+                            <h2>فترات التدريب</h2>
+                            <div class="body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>جهة التدريب</th>
+                                            <th>البداية</th>
+                                            <th>النهاية</th>
+                                            <th>الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-if="not periods">
+                                            <td colspan="4" class="muted">لا توجد فترات تدريب</td>
+                                        </tr>
+                                        <tr t-foreach="periods" t-as="period">
+                                            <td><span t-esc="period.company_id.name if 'company_id' in period._fields and period.company_id else ''"/></td>
+                                            <td><span t-esc="period.start_date if 'start_date' in period._fields else ''"/></td>
+                                            <td><span t-esc="period.end_date if 'end_date' in period._fields else ''"/></td>
+                                            <td><span t-esc="period.state if 'state' in period._fields else ''"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <t t-set="reports" t-value="student.env['tadrib.weekly.report'].sudo().search([('student_id', '=', student.id)])"/>
+                        <div class="section">
+                            <h2>التقارير الأسبوعية</h2>
+                            <div class="body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>الأسبوع</th>
+                                            <th>جهة التدريب</th>
+                                            <th>الحالة</th>
+                                            <th>ملاحظات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-if="not reports">
+                                            <td colspan="4" class="muted">لا توجد تقارير أسبوعية</td>
+                                        </tr>
+                                        <tr t-foreach="reports" t-as="rep">
+                                            <td><span t-esc="rep.week_number if 'week_number' in rep._fields else ''"/></td>
+                                            <td><span t-esc="rep.company_id.name if 'company_id' in rep._fields and rep.company_id else ''"/></td>
+                                            <td><span t-esc="rep.state if 'state' in rep._fields else ''"/></td>
+                                            <td>
+                                                <span t-esc="rep.notes if 'notes' in rep._fields else ''"/>
+                                                <span t-esc="rep.description if 'description' in rep._fields else ''"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <h2>ملخص حالة الطالب</h2>
+                            <div class="body">
+                                <table>
+                                    <tr>
+                                        <td class="label">عدد الطلبات</td>
+                                        <td><span t-esc="len(applications)"/></td>
+                                        <td class="label">عدد فترات التدريب</td>
+                                        <td><span t-esc="len(periods)"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">عدد التقارير الأسبوعية</td>
+                                        <td><span t-esc="len(reports)"/></td>
+                                        <td class="label">الحالة الحالية</td>
+                                        <td><span t-esc="student.training_status if 'training_status' in student._fields else ''"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_tadrib_weekly_report_list" model="ir.ui.view">
+        <field name="name">tadrib.weekly.report.list.safe.open</field>
+        <field name="model">tadrib.weekly.report</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="التقارير الأسبوعية">
+                <field name="display_name" string="التقرير"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_weekly_report_form" model="ir.ui.view">
+        <field name="name">tadrib.weekly.report.form.safe.open</field>
+        <field name="model">tadrib.weekly.report</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="تقرير أسبوعي">
+                <sheet>
+                    <group string="التقرير الأسبوعي">
+                        <field name="display_name" string="التقرير" readonly="1"/>
+                    </group>
+                    <separator string="هذه الصفحة مخصصة لرفع التقارير المطلوبة، متابعة حالتها، وربطها بفترة تدريب الطالب."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tadrib_weekly_report" model="ir.actions.act_window">
+        <field name="name">التقارير الأسبوعية</field>
+        <field name="res_model">tadrib.weekly.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tadrib_weekly_report_list"/>
+    </record>
+</odoo>

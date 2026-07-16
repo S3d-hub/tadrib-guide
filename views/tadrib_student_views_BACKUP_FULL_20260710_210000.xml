@@ -1,0 +1,91 @@
+<odoo>
+    <record id="view_tadrib_student_list" model="ir.ui.view">
+        <field name="name">tadrib.student.list</field>
+        <field name="model">tadrib.student</field>
+        <field name="arch" type="xml">
+            <list string="الطلاب">
+                <field name="name" string="اسم الطالب"/>
+                <field name="student_number" string="الرقم الجامعي"/>
+                <field name="university_id" string="الجامعة"/>
+                <field name="college" string="الكلية"/>
+                <field name="major" string="التخصص"/>
+                <field name="gpa" string="المعدل"/>
+                <field name="training_status" string="حالة التدريب"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_student_form" model="ir.ui.view">
+        <field name="name">tadrib.student.form</field>
+        <field name="model">tadrib.student</field>
+        <field name="arch" type="xml">
+            <form string="الطالب">
+                <sheet>
+                    <group string="بيانات الطالب">
+                        <field name="name" string="اسم الطالب"/>
+                        <field name="student_number" string="الرقم الجامعي"/>
+                        <field name="university_id" string="الجامعة"/>
+                        <field name="college" string="الكلية"/>
+                        <field name="major" string="التخصص"/>
+                        <field name="gpa" string="المعدل"/>
+                        <field name="training_status" string="حالة التدريب"/>
+                    </group>
+                    <group string="التواصل">
+                        <field name="email" string="البريد الإلكتروني"/>
+                        <field name="phone" string="رقم الجوال"/>
+                        <field name="city" string="المدينة"/>
+                    </group>
+                    <group string="الملف التدريبي">
+                        <field name="skills" string="المهارات"/>
+                        <field name="portfolio_link" string="رابط Portfolio / LinkedIn"/>
+                        <field name="cv_filename" invisible="1"/>
+                        <field name="cv_attachment" filename="cv_filename" string="السيرة الذاتية"/>
+                    </group>
+                    <notebook>
+                        <page string="طلبات التدريب">
+                            <field name="application_ids">
+                                <list>
+                                    <field name="company_id"/>
+                                    <field name="application_date"/>
+                                    <field name="state"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="فترات التدريب">
+                            <field name="training_period_ids">
+                                <list>
+                                    <field name="company_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="duration_days"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tadrib_student_search" model="ir.ui.view">
+        <field name="name">tadrib.student.search</field>
+        <field name="model">tadrib.student</field>
+        <field name="arch" type="xml">
+            <search string="بحث الطلاب">
+                <field name="name"/>
+                <field name="student_number"/>
+                <field name="major"/>
+                <field name="university_id"/>
+                <field name="training_status"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tadrib_student" model="ir.actions.act_window">
+        <field name="name">الطلاب</field>
+        <field name="res_model">tadrib.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

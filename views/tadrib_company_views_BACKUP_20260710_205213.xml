@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_tadrib_company_list" model="ir.ui.view">
+        <field name="name">tadrib.company.list</field>
+        <field name="model">tadrib.company</field>
+        <field name="arch" type="xml">
+            <list string="جهات التدريب">
+                <field name="name"/>
+                <field name="sector"/>
+                <field name="city"/>
+                <field name="training_type"/>
+                <field name="available_seats"/>
+                <field name="average_rating" widget="percentage" string="التقييم"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_form" model="ir.ui.view">
+        <field name="name">tadrib.company.form</field>
+        <field name="model">tadrib.company</field>
+        <field name="arch" type="xml">
+            <form string="جهة التدريب">
+                <sheet>
+                                        <div class="oe_title">
+                        <h1><field name="name" placeholder="اسم الشركة"/></h1>
+                        <h3>
+                            <field name="average_rating" widget="float" readonly="1"/> / 5
+                            (<field name="review_count" readonly="1"/> تقييم)
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="معلومات عامة">
+                            <field name="sector"/>
+                            <field name="city"/>
+                            <field name="address"/>
+                            <field name="map_link" widget="url"/>
+                            <field name="website" widget="url"/>
+                        </group>
+                        <group string="بيانات التواصل والتدريب">
+                            <field name="contact_email"/>
+                            <field name="contact_phone"/>
+                            <field name="training_type"/>
+                            <field name="available_seats"/>
+                        </group>
+                    </group>
+                    <group string="التخصصات المقبولة">
+                        <field name="accepted_majors" nolabel="1"/>
+                    </group>
+                    <group string="نبذة عن الشركة">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="المتطلبات">
+                            <field name="requirement_ids" context="{'default_company_id': id}">
+                                <list editable="bottom">
+                                    <field name="required_major"/>
+                                    <field name="minimum_gpa"/>
+                                    <field name="required_skills"/>
+                                    <field name="requires_cv"/>
+                                    <field name="requires_interview"/>
+                                    <field name="requires_english"/>
+                                    <field name="requires_github"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="المزايا">
+                            <field name="benefit_ids" context="{'default_company_id': id}">
+                                <list editable="bottom">
+                                    <field name="monthly_reward"/>
+                                    <field name="certificate"/>
+                                    <field name="remote_work"/>
+                                    <field name="flexible_hours"/>
+                                    <field name="real_projects"/>
+                                    <field name="mentorship"/>
+                                    <field name="job_opportunity"/>
+                                    <field name="transportation"/>
+                                    <field name="housing"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="التقييمات">
+                            <field name="review_ids" context="{'default_company_id': id}">
+                                <list>
+                                    <field name="student_id"/>
+                                    <field name="rating"/>
+                                    <field name="review_date"/>
+                                    <field name="review_text"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_search" model="ir.ui.view">
+        <field name="name">tadrib.company.search</field>
+        <field name="model">tadrib.company</field>
+        <field name="arch" type="xml">
+            <search string="بحث جهات التدريب">
+                <field name="name"/>
+                <field name="sector"/>
+                <field name="city"/>
+                <field name="accepted_majors"/>
+                <filter string="حضوري" name="onsite" domain="[('training_type', '=', 'onsite')]"/>
+                <filter string="عن بعد" name="remote" domain="[('training_type', '=', 'remote')]"/>
+                <filter string="مدمج" name="hybrid" domain="[('training_type', '=', 'hybrid')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tadrib_company" model="ir.actions.act_window">
+        <field name="name">جهات التدريب</field>
+        <field name="res_model">tadrib.company</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                أضف أول جهة تدريب (شركة أو جهة حكومية)
+            </p>
+        </field>
+    </record>
+
+</odoo>

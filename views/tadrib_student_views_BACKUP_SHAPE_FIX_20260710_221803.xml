@@ -1,0 +1,102 @@
+<odoo>
+    <record id="view_tadrib_student_list" model="ir.ui.view">
+        <field name="name">tadrib.student.list.full.safe</field>
+        <field name="model">tadrib.student</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="الطلاب">
+                <field name="name" string="اسم الطالب"/>
+                <field name="student_number" string="الرقم الجامعي"/>
+                <field name="university_id" string="الجامعة"/>
+                <field name="college" string="الكلية"/>
+                <field name="major" string="التخصص"/>
+                <field name="gpa" string="المعدل"/>
+                <field name="city" string="المدينة"/>
+                <field name="training_status" string="حالة التدريب"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_student_form" model="ir.ui.view">
+        <field name="name">tadrib.student.form.full.safe</field>
+        <field name="model">tadrib.student</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="ملف الطالب التدريبي">
+                <sheet>
+                    <group string="بيانات الطالب">
+                        <field name="name" string="اسم الطالب"/>
+                        <field name="student_number" string="الرقم الجامعي"/>
+                        <field name="university_id" string="الجامعة"/>
+                        <field name="college" string="الكلية"/>
+                        <field name="major" string="التخصص"/>
+                        <field name="gpa" string="المعدل"/>
+                        <field name="city" string="المدينة"/>
+                        <field name="training_status" string="حالة التدريب"/>
+                    </group>
+
+                    <group string="بيانات التواصل">
+                        <field name="email" string="البريد الإلكتروني"/>
+                        <field name="phone" string="رقم الجوال"/>
+                    </group>
+
+                    <group string="ملف التدريب">
+                        <field name="skills" string="المهارات"/>
+                        <field name="portfolio_link" string="رابط LinkedIn / Portfolio" widget="url"/>
+                        <field name="cv_filename" invisible="1"/>
+                        <field name="cv_attachment" filename="cv_filename" string="رفع السيرة الذاتية CV"/>
+                    </group>
+
+                    <notebook>
+                        <page string="طلبات التدريب">
+                            <field name="application_ids">
+                                <list>
+                                    <field name="company_id" string="جهة التدريب"/>
+                                    <field name="application_date" string="تاريخ التقديم"/>
+                                    <field name="state" string="حالة الطلب"/>
+                                    <field name="notes" string="ملاحظات"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="فترات التدريب">
+                            <field name="training_period_ids">
+                                <list>
+                                    <field name="company_id" string="جهة التدريب"/>
+                                    <field name="start_date" string="تاريخ البداية"/>
+                                    <field name="end_date" string="تاريخ النهاية"/>
+                                    <field name="duration_days" string="المدة"/>
+                                    <field name="state" string="الحالة"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tadrib_student_search" model="ir.ui.view">
+        <field name="name">tadrib.student.search.full.safe</field>
+        <field name="model">tadrib.student</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search string="بحث الطلاب">
+                <field name="name"/>
+                <field name="student_number"/>
+                <field name="university_id"/>
+                <field name="major"/>
+                <field name="city"/>
+                <field name="training_status"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tadrib_student" model="ir.actions.act_window">
+        <field name="name">الطلاب</field>
+        <field name="res_model">tadrib.student</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tadrib_student_list"/>
+        <field name="search_view_id" ref="view_tadrib_student_search"/>
+    </record>
+</odoo>

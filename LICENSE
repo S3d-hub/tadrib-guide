@@ -1,0 +1,120 @@
+﻿# Tadrib Guide
+
+Tadrib Guide is a cooperative training management platform built with Odoo 19.
+
+The platform organizes the complete training journey, from discovering suitable organizations and submitting applications to weekly reporting and training completion.
+
+## Problem
+
+Students often face scattered information about training organizations, application requirements, available opportunities, and weekly reports.
+
+Universities also need a clear way to monitor applications, active training periods, interrupted students, and missing reports.
+
+## Solution
+
+Tadrib Guide provides one unified platform for:
+
+- Student management
+- University management
+- Training organization profiles
+- Training opportunities and requirements
+- Application workflow
+- Training periods
+- Weekly reports
+- Alternative organizations
+- Performance dashboards
+- PDF reports
+
+## Main Features
+
+### Students
+
+- Academic profile
+- GPA and specialization
+- Training status
+- LinkedIn and GitHub links
+- Suggested training organizations
+- Student status PDF report
+
+### Training Organizations
+
+- Organization profile
+- City and sector
+- Accepted specializations
+- Minimum GPA
+- Available seats
+- Application deadline
+- Application and LinkedIn links
+- Benefits, requirements, and reviews
+
+### Application Workflow
+
+- Draft
+- Submitted
+- Under review
+- Accepted or rejected
+- Automatic training-period creation
+
+### Training Follow-up
+
+- Start and end dates
+- Active and completed periods
+- Weekly reports
+- Missing-report alerts
+- Interrupted-student handling
+- Alternative organizations
+- Final training summary
+
+### Dashboard
+
+- Students
+- Organizations
+- Applications
+- Weekly reports
+- Acceptance rate
+- Training completion rate
+- Operational alerts
+
+## User Experience
+
+The platform uses a simplified navigation structure with two main sections:
+
+- Cooperative Training
+- Dashboard
+
+All detailed modules are accessible through visual cards from a unified main page.
+
+## Technology Stack
+
+- Odoo 19
+- Python
+- PostgreSQL
+- XML
+- QWeb
+- HTML
+- CSS
+
+## Installation
+
+1. Copy `tadrib_guide` into a custom Odoo addons directory.
+2. Add the directory to the Odoo addons path.
+3. Update the application list.
+4. Install or upgrade the module.
+
+Example:
+
+```powershell
+python odoo-bin -c odoo.conf -d database_name -u tadrib_guide --stop-after-init
+@'
+MIT License
+
+Copyright (c) 2026 Tadrib Guide
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files, to deal in the Software
+without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

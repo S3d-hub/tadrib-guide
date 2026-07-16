@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_tadrib_dashboard_form" model="ir.ui.view">
+        <field name="name">tadrib.dashboard.form.premium</field>
+        <field name="model">tadrib.dashboard</field>
+        <field name="arch" type="xml">
+
+            <form string="لوحة المتابعة"
+                  create="0"
+                  edit="0"
+                  delete="0">
+
+                <sheet class="tg_dashboard_sheet">
+
+                    <div class="tg_dashboard_hero">
+                        <div>
+                            <h1>لوحة متابعة التدريب التعاوني</h1>
+
+                            <p>
+                                نظرة شاملة ومباشرة على الطلاب
+                                والطلبات وجهات التدريب والتقارير
+                            </p>
+                        </div>
+
+                        <div class="tg_dashboard_badge">
+                            النظام يعمل بشكل طبيعي
+                        </div>
+                    </div>
+
+                    <div class="tg_dashboard_section_title">
+                        مؤشرات المنصة
+                    </div>
+
+                    <div class="tg_kpi_grid">
+
+                        <button name="action_open_students"
+                                type="object"
+                                class="tg_kpi_card tg_kpi_purple">
+
+                            <div class="tg_kpi_icon">
+                                <i class="fa fa-users"/>
+                            </div>
+
+                            <div class="tg_kpi_content">
+                                <field name="student_count"
+                                       class="tg_kpi_number"/>
+
+                                <span>إجمالي الطلاب</span>
+                            </div>
+
+                        </button>
+
+                        <button name="action_open_companies"
+                                type="object"
+                                class="tg_kpi_card tg_kpi_blue">
+
+                            <div class="tg_kpi_icon">
+                                <i class="fa fa-building"/>
+                            </div>
+
+                            <div class="tg_kpi_content">
+                                <field name="company_count"
+                                       class="tg_kpi_number"/>
+
+                                <span>جهات التدريب</span>
+                            </div>
+
+                        </button>
+
+                        <button name="action_open_applications"
+                                type="object"
+                                class="tg_kpi_card tg_kpi_orange">
+
+                            <div class="tg_kpi_icon">
+                                <i class="fa fa-file-text-o"/>
+                            </div>
+
+                            <div class="tg_kpi_content">
+                                <field name="application_count"
+                                       class="tg_kpi_number"/>
+
+                                <span>طلبات التدريب</span>
+                            </div>
+
+                        </button>
+
+                        <button name="action_open_reports"
+                                type="object"
+                                class="tg_kpi_card tg_kpi_green">
+
+                            <div class="tg_kpi_icon">
+                                <i class="fa fa-file"/>
+                            </div>
+
+                            <div class="tg_kpi_content">
+                                <field name="report_count"
+                                       class="tg_kpi_number"/>
+
+                                <span>التقارير الأسبوعية</span>
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                    <div class="tg_dashboard_section_title">
+                        أداء التدريب
+                    </div>
+
+                    <div class="tg_metrics_grid">
+
+                        <div class="tg_metric_card">
+                            <span class="tg_metric_label">
+                                نسبة قبول الطلبات
+                            </span>
+
+                            <div class="tg_metric_value">
+                                <field name="acceptance_rate"
+                                       widget="percentage"
+                                       readonly="1"/>
+                            </div>
+
+                        </div>
+
+                        <div class="tg_metric_card">
+                            <span class="tg_metric_label">
+                                نسبة اكتمال التدريب
+                            </span>
+
+                            <div class="tg_metric_value">
+                                <field name="completion_rate"
+                                       widget="percentage"
+                                       readonly="1"/>
+                            </div>
+
+                        </div>
+
+                        <div class="tg_metric_card">
+                            <span class="tg_metric_label">
+                                الجامعات المشاركة
+                            </span>
+
+                            <div class="tg_metric_value">
+                                <field name="university_count"/>
+                            </div>
+
+                            <span class="tg_metric_hint">
+                                جامعة مرتبطة بالنظام
+                            </span>
+                        </div>
+
+                        <div class="tg_metric_card">
+                            <span class="tg_metric_label">
+                                المدن المغطاة
+                            </span>
+
+                            <div class="tg_metric_value">
+                                <field name="city_count"/>
+                            </div>
+
+                            <span class="tg_metric_hint">
+                                مدينة داخل بيانات المنصة
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="tg_dashboard_two_columns">
+
+                        <div class="tg_dashboard_panel">
+
+                            <div class="tg_panel_header">
+                                حالات الطلبات
+                            </div>
+
+                            <button name="action_open_accepted_applications"
+                                    type="object"
+                                    class="tg_status_row">
+
+                                <span class="tg_status_dot tg_dot_green"/>
+
+                                <span class="tg_status_name">
+                                    الطلبات المقبولة
+                                </span>
+
+                                <field name="accepted_application_count"/>
+
+                            </button>
+
+                            <button name="action_open_review_applications"
+                                    type="object"
+                                    class="tg_status_row">
+
+                                <span class="tg_status_dot tg_dot_orange"/>
+
+                                <span class="tg_status_name">
+                                    قيد المراجعة
+                                </span>
+
+                                <field name="review_application_count"/>
+
+                            </button>
+
+                            <div class="tg_status_row">
+
+                                <span class="tg_status_dot tg_dot_red"/>
+
+                                <span class="tg_status_name">
+                                    الطلبات المرفوضة
+                                </span>
+
+                                <field name="rejected_application_count"/>
+
+                            </div>
+
+                        </div>
+
+                        <div class="tg_dashboard_panel">
+
+                            <div class="tg_panel_header">
+                                حالة التدريب
+                            </div>
+
+                            <button name="action_open_periods"
+                                    type="object"
+                                    class="tg_status_row">
+
+                                <span class="tg_status_dot tg_dot_blue"/>
+
+                                <span class="tg_status_name">
+                                    الفترات النشطة
+                                </span>
+
+                                <field name="active_period_count"/>
+
+                            </button>
+
+                            <div class="tg_status_row">
+
+                                <span class="tg_status_dot tg_dot_green"/>
+
+                                <span class="tg_status_name">
+                                    الفترات المكتملة
+                                </span>
+
+                                <field name="completed_period_count"/>
+
+                            </div>
+
+                            <button name="action_open_interrupted_students"
+                                    type="object"
+                                    class="tg_status_row">
+
+                                <span class="tg_status_dot tg_dot_red"/>
+
+                                <span class="tg_status_name">
+                                    الطلاب المنقطعون
+                                </span>
+
+                                <field name="interrupted_student_count"/>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tg_dashboard_section_title">
+                        التنبيهات والمتابعة
+                    </div>
+
+                    <div class="tg_alert_grid">
+
+                        <button name="action_open_review_applications"
+                                type="object"
+                                class="tg_alert_card tg_alert_warning">
+
+                            <i class="fa fa-clock-o"/>
+
+                            <div>
+                                <strong>
+                                    <field name="review_application_count"/>
+                                </strong>
+
+                                <span>
+                                    طلبًا بانتظار المراجعة
+                                </span>
+                            </div>
+
+                        </button>
+
+                        <button name="action_open_searching_students"
+                                type="object"
+                                class="tg_alert_card tg_alert_info">
+
+                            <i class="fa fa-search"/>
+
+                            <div>
+                                <strong>
+                                    <field name="searching_student_count"/>
+                                </strong>
+
+                                <span>
+                                    طالبًا يبحثون عن تدريب
+                                </span>
+                            </div>
+
+                        </button>
+
+                        <button name="action_open_interrupted_students"
+                                type="object"
+                                class="tg_alert_card tg_alert_danger">
+
+                            <i class="fa fa-exclamation-triangle"/>
+
+                            <div>
+                                <strong>
+                                    <field name="interrupted_student_count"/>
+                                </strong>
+
+                                <span>
+                                    طالبًا يحتاجون متابعة
+                                </span>
+                            </div>
+
+                        </button>
+
+                        <div class="tg_alert_card tg_alert_neutral">
+
+                            <i class="fa fa-file-text"/>
+
+                            <div>
+                                <strong>
+                                    <field name="missing_report_count"/>
+                                </strong>
+
+                                <span>
+                                    تقريرًا أسبوعيًا ناقصًا
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tg_dashboard_section_title">
+                        اختصارات سريعة
+                    </div>
+
+                    <div class="tg_quick_actions">
+
+                        <button name="action_open_students"
+                                type="object"
+                                string="إدارة الطلاب"
+                                icon="fa-users"
+                                class="btn-primary"/>
+
+                        <button name="action_open_companies"
+                                type="object"
+                                string="جهات التدريب"
+                                icon="fa-building"/>
+
+                        <button name="action_open_applications"
+                                type="object"
+                                string="طلبات التدريب"
+                                icon="fa-file-text-o"/>
+
+                        <button name="action_open_periods"
+                                type="object"
+                                string="فترات التدريب"
+                                icon="fa-calendar"/>
+
+                        <button name="action_open_reports"
+                                type="object"
+                                string="التقارير الأسبوعية"
+                                icon="fa-file"/>
+
+                        <button name="action_open_universities"
+                                type="object"
+                                string="الجامعات"
+                                icon="fa-university"/>
+
+                    </div>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+    <record id="action_tadrib_dashboard"
+            model="ir.actions.act_window">
+
+        <field name="name">لوحة المتابعة</field>
+        <field name="res_model">tadrib.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id"
+               ref="view_tadrib_dashboard_form"/>
+        <field name="target">current</field>
+
+    </record>
+
+</odoo>

@@ -1,0 +1,20 @@
+﻿TADRIB GUIDE
+Version: 1.0
+Release type: Portfolio Release
+Platform: Odoo 19
+Database: PostgreSQL
+
+Main modules:
+- Students
+- Universities
+- Training organizations
+- Applications
+- Training periods
+- Weekly reports
+- Alternative organizations
+- Dashboard
+- PDF reporting
+
+Navigation:
+- Cooperative Training
+- Dashboard

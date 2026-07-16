@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_training_summary" model="ir.actions.report">
+        <field name="name">ملخص التدريب</field>
+        <field name="model">tadrib.training.period</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tadrib_guide.report_training_summary_document</field>
+        <field name="report_file">tadrib_guide.report_training_summary_document</field>
+        <field name="print_report_name">'ملخص_تدريب_%s' % (object.student_id.name)</field>
+        <field name="binding_model_id" ref="model_tadrib_training_period"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_training_summary_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">ملخص التدريب التعاوني</h2>
+                        <hr/>
+
+                        <h4>بيانات الطالب</h4>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>اسم الطالب:</strong></td>
+                                <td><span t-field="o.student_id.name"/></td>
+                                <td><strong>الرقم الجامعي:</strong></td>
+                                <td><span t-field="o.student_id.student_number"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>الجامعة:</strong></td>
+                                <td><span t-field="o.student_id.university_id.name"/></td>
+                                <td><strong>التخصص:</strong></td>
+                                <td><span t-field="o.student_id.major"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>بيانات جهة التدريب</h4>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>اسم الجهة:</strong></td>
+                                <td><span t-field="o.company_id.name"/></td>
+                                <td><strong>المدينة:</strong></td>
+                                <td><span t-field="o.company_id.city"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>نوع التدريب:</strong></td>
+                                <td><span t-field="o.company_id.training_type"/></td>
+                                <td><strong>الحالة:</strong></td>
+                                <td><span t-field="o.state"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>فترة التدريب</h4>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>تاريخ البداية:</strong></td>
+                                <td><span t-field="o.start_date"/></td>
+                                <td><strong>تاريخ النهاية:</strong></td>
+                                <td><span t-field="o.end_date"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>المدة (أيام):</strong></td>
+                                <td><span t-field="o.duration_days"/></td>
+                                <td><strong>عدد التقارير:</strong></td>
+                                <td><span t-field="o.report_count"/></td>
+                            </tr>
+                        </table>
+
+                        <t t-if="o.state == 'interrupted'">
+                            <h4>سبب الانقطاع</h4>
+                            <p><span t-field="o.interruption_reason"/></p>
+                        </t>
+
+                        <h4>التقارير الأسبوعية</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>الأسبوع</th>
+                                    <th>التاريخ</th>
+                                    <th>المحتوى</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.weekly_report_ids" t-as="r">
+                                    <td><span t-field="r.week_number"/></td>
+                                    <td><span t-field="r.report_date"/></td>
+                                    <td><span t-field="r.content"/></td>
+                                    <td><span t-field="r.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

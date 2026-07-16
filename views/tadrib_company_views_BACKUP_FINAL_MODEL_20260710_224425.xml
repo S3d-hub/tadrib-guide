@@ -1,0 +1,47 @@
+<odoo>
+    <record id="view_tadrib_company_list" model="ir.ui.view">
+        <field name="name">tadrib.company.list.safe.open</field>
+        <field name="model">tadrib.company</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="جهات التدريب">
+                <field name="name" string="اسم جهة التدريب"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_form" model="ir.ui.view">
+        <field name="name">tadrib.company.form.safe.open</field>
+        <field name="model">tadrib.company</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="جهة التدريب">
+                <sheet>
+                    <group string="بيانات جهة التدريب">
+                        <field name="name" string="اسم جهة التدريب"/>
+                    </group>
+                    <separator string="هذه الصفحة مخصصة لعرض جهات التدريب، مواقعها، متطلباتها، مزاياها، ومراجعات الطلاب السابقين."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_search" model="ir.ui.view">
+        <field name="name">tadrib.company.search.safe.open</field>
+        <field name="model">tadrib.company</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search string="بحث جهات التدريب">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tadrib_company" model="ir.actions.act_window">
+        <field name="name">جهات التدريب</field>
+        <field name="res_model">tadrib.company</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tadrib_company_list"/>
+        <field name="search_view_id" ref="view_tadrib_company_search"/>
+    </record>
+</odoo>

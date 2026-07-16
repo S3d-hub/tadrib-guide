@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tadrib_university,access_tadrib_university,model_tadrib_university,,1,1,1,1
+access_tadrib_student,access_tadrib_student,model_tadrib_student,,1,1,1,1
+access_tadrib_company,access_tadrib_company,model_tadrib_company,,1,1,1,1
+access_tadrib_company_requirement,access_tadrib_company_requirement,model_tadrib_company_requirement,,1,1,1,1
+access_tadrib_company_benefit,access_tadrib_company_benefit,model_tadrib_company_benefit,,1,1,1,1
+access_tadrib_company_review,access_tadrib_company_review,model_tadrib_company_review,,1,1,1,1
+access_tadrib_training_application,access_tadrib_training_application,model_tadrib_training_application,,1,1,1,1
+access_tadrib_training_period,access_tadrib_training_period,model_tadrib_training_period,,1,1,1,1
+access_tadrib_weekly_report,access_tadrib_weekly_report,model_tadrib_weekly_report,,1,1,1,1
+access_tadrib_alternative_company,access_tadrib_alternative_company,model_tadrib_alternative_company,,1,1,1,1

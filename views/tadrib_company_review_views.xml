@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_tadrib_company_review_list" model="ir.ui.view">
+        <field name="name">tadrib.company.review.list.final</field>
+        <field name="model">tadrib.company.review</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="مراجعات جهات التدريب">
+                <field name="company_id"/>
+                <field name="student_id"/>
+                <field name="rating"/>
+                <field name="review_date"/>
+                <field name="review_text"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_review_form" model="ir.ui.view">
+        <field name="name">tadrib.company.review.form.final</field>
+        <field name="model">tadrib.company.review</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="مراجعة جهة تدريب">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="student_id"/>
+                        </group>
+                        <group>
+                            <field name="rating"/>
+                            <field name="review_date"/>
+                        </group>
+                    </group>
+                    <group string="تجربة الطالب">
+                        <field name="review_text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tadrib_company_review" model="ir.actions.act_window">
+        <field name="name">مراجعات جهات التدريب</field>
+        <field name="res_model">tadrib.company.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tadrib_company_review_list"/>
+    </record>
+</odoo>

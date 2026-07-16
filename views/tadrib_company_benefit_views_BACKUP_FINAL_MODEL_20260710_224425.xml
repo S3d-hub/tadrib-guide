@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_tadrib_company_benefit_list" model="ir.ui.view">
+        <field name="name">tadrib.company.benefit.list</field>
+        <field name="model">tadrib.company.benefit</field>
+        <field name="arch" type="xml">
+            <list string="مزايا جهات التدريب" editable="bottom">
+                <field name="company_id" column_invisible="context.get('default_company_id')"/>
+                <field name="monthly_reward"/>
+                <field name="certificate"/>
+                <field name="remote_work"/>
+                <field name="flexible_hours"/>
+                <field name="real_projects"/>
+                <field name="mentorship"/>
+                <field name="job_opportunity"/>
+                <field name="transportation"/>
+                <field name="housing"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_benefit_form" model="ir.ui.view">
+        <field name="name">tadrib.company.benefit.form</field>
+        <field name="model">tadrib.company.benefit</field>
+        <field name="arch" type="xml">
+            <form string="مزايا جهة التدريب">
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="monthly_reward"/>
+                            <field name="certificate"/>
+                            <field name="remote_work"/>
+                            <field name="flexible_hours"/>
+                            <field name="real_projects"/>
+                        </group>
+                        <group>
+                            <field name="mentorship"/>
+                            <field name="job_opportunity"/>
+                            <field name="transportation"/>
+                            <field name="housing"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="other_benefits"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,57 @@
+<odoo>
+    <record id="view_tadrib_company_benefit_list" model="ir.ui.view">
+        <field name="name">tadrib.company.benefit.list.final</field>
+        <field name="model">tadrib.company.benefit</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="مزايا جهات التدريب">
+                <field name="company_id"/>
+                <field name="monthly_reward"/>
+                <field name="certificate"/>
+                <field name="remote_work"/>
+                <field name="flexible_hours"/>
+                <field name="real_projects"/>
+                <field name="mentorship"/>
+                <field name="job_opportunity"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_company_benefit_form" model="ir.ui.view">
+        <field name="name">tadrib.company.benefit.form.final</field>
+        <field name="model">tadrib.company.benefit</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="مزايا جهة التدريب">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="monthly_reward"/>
+                            <field name="certificate"/>
+                            <field name="remote_work"/>
+                            <field name="flexible_hours"/>
+                            <field name="real_projects"/>
+                        </group>
+                        <group>
+                            <field name="mentorship"/>
+                            <field name="job_opportunity"/>
+                            <field name="transportation"/>
+                            <field name="housing"/>
+                        </group>
+                    </group>
+                    <group string="مزايا أخرى">
+                        <field name="other_benefits"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tadrib_company_benefit" model="ir.actions.act_window">
+        <field name="name">مزايا جهات التدريب</field>
+        <field name="res_model">tadrib.company.benefit</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tadrib_company_benefit_list"/>
+    </record>
+</odoo>

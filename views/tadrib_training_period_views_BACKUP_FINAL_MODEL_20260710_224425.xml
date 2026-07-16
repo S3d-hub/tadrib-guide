@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_tadrib_training_period_list" model="ir.ui.view">
+        <field name="name">tadrib.training.period.list.safe.open</field>
+        <field name="model">tadrib.training.period</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="فترات التدريب">
+                <field name="display_name" string="فترة التدريب"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_training_period_form" model="ir.ui.view">
+        <field name="name">tadrib.training.period.form.safe.open</field>
+        <field name="model">tadrib.training.period</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="فترة التدريب">
+                <sheet>
+                    <group string="فترة التدريب">
+                        <field name="display_name" string="فترة التدريب" readonly="1"/>
+                    </group>
+                    <separator string="هذه الصفحة مخصصة لتاريخ بداية التدريب، تاريخ النهاية، مدة التدريب، حالة التدريب، والطباعة النهائية لملخص التدريب."/>
+                    <separator string="كذلك تستخدم لتسجيل الانقطاع واقتراح جهات بديلة عند حدوث مشكلة."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tadrib_training_period" model="ir.actions.act_window">
+        <field name="name">فترات التدريب</field>
+        <field name="res_model">tadrib.training.period</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_tadrib_training_period_list"/>
+    </record>
+</odoo>

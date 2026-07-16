@@ -1,0 +1,75 @@
+<odoo>
+    <record id="view_tadrib_university_list" model="ir.ui.view">
+        <field name="name">tadrib.university.list</field>
+        <field name="model">tadrib.university</field>
+        <field name="arch" type="xml">
+            <list string="Ø§Ù„Ø¬Ø§Ù…Ø¹Ø§Øª">
+                <field name="name" string="Ø§Ø³Ù… Ø§Ù„Ø¬Ø§Ù…Ø¹Ø©"/>
+<field name="department" string="Ø§Ù„Ù‚Ø³Ù…"/>
+                <field name="coordinator_name" string="Ù…Ù†Ø³Ù‚ Ø§Ù„ØªØ¯Ø±ÙŠØ¨"/>
+                <field name="required_hours" string="Ø³Ø§Ø¹Ø§Øª Ø§Ù„ØªØ¯Ø±ÙŠØ¨"/>
+                <field name="required_reports_count" string="Ø¹Ø¯Ø¯ Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ±"/>
+                <field name="student_count" string="Ø¹Ø¯Ø¯ Ø§Ù„Ø·Ù„Ø§Ø¨"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_university_form" model="ir.ui.view">
+        <field name="name">tadrib.university.form</field>
+        <field name="model">tadrib.university</field>
+        <field name="arch" type="xml">
+            <form string="Ø§Ù„Ø¬Ø§Ù…Ø¹Ø©">
+                <sheet>
+                    <group string="Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¬Ø§Ù…Ø¹Ø©">
+                        <field name="name" string="Ø§Ø³Ù… Ø§Ù„Ø¬Ø§Ù…Ø¹Ø©"/>
+<field name="department" string="Ø§Ù„Ù‚Ø³Ù…"/>
+                    </group>
+                    <group string="Ù…Ù†Ø³Ù‚ Ø§Ù„ØªØ¯Ø±ÙŠØ¨">
+                        <field name="coordinator_name" string="Ø§Ø³Ù… Ø§Ù„Ù…Ù†Ø³Ù‚"/>
+                        <field name="coordinator_email" string="Ø¨Ø±ÙŠØ¯ Ø§Ù„Ù…Ù†Ø³Ù‚"/>
+                    </group>
+                    <group string="Ø³ÙŠØ§Ø³Ø© Ø§Ù„ØªØ¯Ø±ÙŠØ¨">
+                        <field name="min_gpa" string="Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ø¯Ù†Ù‰ Ù„Ù„Ù…Ø¹Ø¯Ù„"/>
+                        <field name="required_hours" string="Ø³Ø§Ø¹Ø§Øª Ø§Ù„ØªØ¯Ø±ÙŠØ¨ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø©"/>
+                        <field name="required_reports_count" string="Ø¹Ø¯Ø¯ Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ± Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø©"/>
+                    </group>
+                    <group string="Ø§Ù„Ù…Ø³ØªÙ†Ø¯Ø§Øª ÙˆØ§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª">
+                        <field name="required_documents" string="Ø§Ù„Ù…Ø³ØªÙ†Ø¯Ø§Øª Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø©"/>
+                        <field name="training_policy_notes" string="Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø³ÙŠØ§Ø³Ø© Ø§Ù„ØªØ¯Ø±ÙŠØ¨"/>
+                    </group>
+                    <notebook>
+                        <page string="Ø§Ù„Ø·Ù„Ø§Ø¨ Ø§Ù„Ù…Ø±ØªØ¨Ø·ÙˆÙ†">
+                            <field name="student_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="student_number"/>
+                                    <field name="major"/>
+                                    <field name="gpa"/>
+                                    <field name="training_status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tadrib_university_search" model="ir.ui.view">
+        <field name="name">tadrib.university.search</field>
+        <field name="model">tadrib.university</field>
+        <field name="arch" type="xml">
+            <search string="Ø¨Ø­Ø« Ø§Ù„Ø¬Ø§Ù…Ø¹Ø§Øª">
+                <field name="name"/>
+<field name="department"/>
+                <field name="coordinator_name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tadrib_university" model="ir.actions.act_window">
+        <field name="name">Ø§Ù„Ø¬Ø§Ù…Ø¹Ø§Øª</field>
+        <field name="res_model">tadrib.university</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

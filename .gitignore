@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.bak
+*.zip
+.env
+.vscode/
+.idea/
+BACKUP_*/
+REMOVED_*/

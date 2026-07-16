@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hub_people_record" model="tadrib.section.hub">
+        <field name="name">الطلاب والجهات</field>
+        <field name="section">people</field>
+    </record>
+
+    <record id="hub_training_record" model="tadrib.section.hub">
+        <field name="name">إدارة التدريب</field>
+        <field name="section">training</field>
+    </record>
+
+    <record id="hub_followup_record" model="tadrib.section.hub">
+        <field name="name">المتابعة والتقارير</field>
+        <field name="section">followup</field>
+    </record>
+
+    <record id="view_tadrib_section_hub_form" model="ir.ui.view">
+        <field name="name">tadrib.section.hub.form</field>
+        <field name="model">tadrib.section.hub</field>
+        <field name="arch" type="xml">
+
+            <form string="بوابة النظام"
+                  create="0"
+                  edit="0"
+                  delete="0">
+
+                <sheet class="tg_hub_sheet">
+
+                    <field name="section" invisible="1"/>
+
+                    <div class="tg_hub_hero">
+                        <div>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+
+                            <p invisible="section != 'people'">
+                                إدارة الطلاب والجامعات وجهات التدريب
+                                من صفحة واحدة مختصرة
+                            </p>
+
+                            <p invisible="section != 'training'">
+                                متابعة الطلبات وفترات التدريب
+                                والجهات البديلة
+                            </p>
+
+                            <p invisible="section != 'followup'">
+                                متابعة التقارير والتنبيهات
+                                والأداء التشغيلي للمنصة
+                            </p>
+                        </div>
+
+                        <span class="tg_hub_badge">
+                            Tadrib Guide
+                        </span>
+                    </div>
+
+                    <!-- الطلاب والجهات -->
+
+                    <div class="tg_hub_cards"
+                         invisible="section != 'people'">
+
+                        <button name="action_open_students"
+                                type="object"
+                                class="tg_hub_card tg_card_purple">
+
+                            <i class="fa fa-users"/>
+
+                            <div>
+                                <field name="student_count"/>
+                                <strong>الطلاب</strong>
+                                <span>الملفات الأكاديمية وحالة التدريب</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_universities"
+                                type="object"
+                                class="tg_hub_card tg_card_blue">
+
+                            <i class="fa fa-university"/>
+
+                            <div>
+                                <field name="university_count"/>
+                                <strong>الجامعات</strong>
+                                <span>الكليات والأقسام ومتطلبات التدريب</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_companies"
+                                type="object"
+                                class="tg_hub_card tg_card_green">
+
+                            <i class="fa fa-building"/>
+
+                            <div>
+                                <field name="company_count"/>
+                                <strong>جهات التدريب</strong>
+                                <span>الفرص والمتطلبات وروابط التقديم</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_searching_students"
+                                type="object"
+                                class="tg_hub_card tg_card_orange">
+
+                            <i class="fa fa-search"/>
+
+                            <div>
+                                <field name="searching_student_count"/>
+                                <strong>باحثون عن تدريب</strong>
+                                <span>طلاب يحتاجون إلى فرصة مناسبة</span>
+                            </div>
+                        </button>
+
+                    </div>
+
+                    <!-- إدارة التدريب -->
+
+                    <div class="tg_hub_cards"
+                         invisible="section != 'training'">
+
+                        <button name="action_open_applications"
+                                type="object"
+                                class="tg_hub_card tg_card_purple">
+
+                            <i class="fa fa-file-text-o"/>
+
+                            <div>
+                                <field name="application_count"/>
+                                <strong>طلبات التدريب</strong>
+                                <span>كل الطلبات وحالاتها</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_review_applications"
+                                type="object"
+                                class="tg_hub_card tg_card_orange">
+
+                            <i class="fa fa-clock-o"/>
+
+                            <div>
+                                <field name="review_application_count"/>
+                                <strong>قيد المراجعة</strong>
+                                <span>طلبات تحتاج إلى قرار</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_accepted_applications"
+                                type="object"
+                                class="tg_hub_card tg_card_green">
+
+                            <i class="fa fa-check-circle"/>
+
+                            <div>
+                                <field name="accepted_application_count"/>
+                                <strong>الطلبات المقبولة</strong>
+                                <span>طلبات جاهزة لإنشاء فترة تدريب</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_periods"
+                                type="object"
+                                class="tg_hub_card tg_card_blue">
+
+                            <i class="fa fa-calendar"/>
+
+                            <div>
+                                <field name="period_count"/>
+                                <strong>فترات التدريب</strong>
+                                <span>البداية والنهاية وحالة التدريب</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_alternatives"
+                                type="object"
+                                class="tg_hub_card tg_card_red">
+
+                            <i class="fa fa-random"/>
+
+                            <div>
+                                <field name="alternative_count"/>
+                                <strong>الجهات البديلة</strong>
+                                <span>حلول الطلاب المنقطعين أو المرفوضين</span>
+                            </div>
+                        </button>
+
+                    </div>
+
+                    <!-- المتابعة والتقارير -->
+
+                    <div class="tg_hub_cards"
+                         invisible="section != 'followup'">
+
+                        <button name="action_open_dashboard"
+                                type="object"
+                                class="tg_hub_card tg_card_purple">
+
+                            <i class="fa fa-dashboard"/>
+
+                            <div>
+                                <strong>لوحة المتابعة</strong>
+                                <span>إحصائيات ومؤشرات المنصة</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_reports"
+                                type="object"
+                                class="tg_hub_card tg_card_blue">
+
+                            <i class="fa fa-file"/>
+
+                            <div>
+                                <field name="report_count"/>
+                                <strong>التقارير الأسبوعية</strong>
+                                <span>تقارير الطلاب والتقدم الأسبوعي</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_active_periods"
+                                type="object"
+                                class="tg_hub_card tg_card_green">
+
+                            <i class="fa fa-play-circle"/>
+
+                            <div>
+                                <field name="active_period_count"/>
+                                <strong>الفترات النشطة</strong>
+                                <span>الطلاب المتدربون حاليًا</span>
+                            </div>
+                        </button>
+
+                        <button name="action_open_interrupted_students"
+                                type="object"
+                                class="tg_hub_card tg_card_red">
+
+                            <i class="fa fa-exclamation-triangle"/>
+
+                            <div>
+                                <field name="interrupted_student_count"/>
+                                <strong>الطلاب المنقطعون</strong>
+                                <span>حالات تحتاج إلى متابعة عاجلة</span>
+                            </div>
+                        </button>
+
+                        <div class="tg_hub_card tg_card_orange">
+
+                            <i class="fa fa-warning"/>
+
+                            <div>
+                                <field name="missing_report_count"/>
+                                <strong>التقارير الناقصة</strong>
+                                <span>تقارير لم يتم رفعها بعد</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+    <record id="action_hub_people"
+            model="ir.actions.act_window">
+
+        <field name="name">الطلاب والجهات</field>
+        <field name="res_model">tadrib.section.hub</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_tadrib_section_hub_form"/>
+        <field name="res_id" ref="hub_people_record"/>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_hub_training"
+            model="ir.actions.act_window">
+
+        <field name="name">إدارة التدريب</field>
+        <field name="res_model">tadrib.section.hub</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_tadrib_section_hub_form"/>
+        <field name="res_id" ref="hub_training_record"/>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_hub_followup"
+            model="ir.actions.act_window">
+
+        <field name="name">المتابعة والتقارير</field>
+        <field name="res_model">tadrib.section.hub</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_tadrib_section_hub_form"/>
+        <field name="res_id" ref="hub_followup_record"/>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

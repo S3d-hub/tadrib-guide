@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_tadrib_training_application_list" model="ir.ui.view">
+        <field name="name">tadrib.training.application.list.full</field>
+        <field name="model">tadrib.training.application</field>
+        <field name="arch" type="xml">
+            <list string="طلبات التدريب">
+                <field name="student_id" string="الطالب"/>
+                <field name="university_id" string="الجامعة"/>
+                <field name="company_id" string="جهة التدريب"/>
+                <field name="application_date" string="تاريخ التقديم"/>
+                <field name="state" string="حالة الطلب"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_training_application_form" model="ir.ui.view">
+        <field name="name">tadrib.training.application.form.full</field>
+        <field name="model">tadrib.training.application</field>
+        <field name="arch" type="xml">
+            <form string="طلب تدريب">
+                <sheet>
+                    <group string="بيانات الطلب">
+                        <field name="student_id" string="الطالب"/>
+                        <field name="university_id" string="الجامعة"/>
+                        <field name="company_id" string="جهة التدريب"/>
+                        <field name="application_date" string="تاريخ التقديم"/>
+                        <field name="state" string="حالة الطلب"/>
+                    </group>
+
+                    <group string="ملاحظات الطلب">
+                        <field name="notes" string="ملاحظات أو سبب الرفض"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tadrib_training_application" model="ir.actions.act_window">
+        <field name="name">طلبات التدريب</field>
+        <field name="res_model">tadrib.training.application</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

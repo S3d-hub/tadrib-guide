@@ -1,0 +1,85 @@
+<odoo>
+    <record id="view_tadrib_training_period_list" model="ir.ui.view">
+        <field name="name">tadrib.training.period.list.full</field>
+        <field name="model">tadrib.training.period</field>
+        <field name="arch" type="xml">
+            <list string="فترات التدريب">
+                <field name="student_id" string="الطالب"/>
+                <field name="company_id" string="جهة التدريب"/>
+                <field name="application_id" string="طلب التدريب"/>
+                <field name="start_date" string="تاريخ البداية"/>
+                <field name="end_date" string="تاريخ النهاية"/>
+                <field name="duration_days" string="المدة بالأيام"/>
+                <field name="state" string="الحالة"/>
+                <field name="report_count" string="عدد التقارير"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tadrib_training_period_form" model="ir.ui.view">
+        <field name="name">tadrib.training.period.form.full</field>
+        <field name="model">tadrib.training.period</field>
+        <field name="arch" type="xml">
+            <form string="فترة التدريب">
+                <header>
+                    <button name="action_mark_completed" type="object" string="إنهاء التدريب" class="btn-primary"/>
+                    <button name="action_mark_interrupted" type="object" string="تسجيل انقطاع" class="btn-secondary"/>
+                    <button name="action_find_alternative" type="object" string="اقتراح جهة بديلة" class="btn-secondary"/>
+                    <button name="action_print_summary" type="object" string="طباعة ملخص التدريب" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group string="بيانات التدريب">
+                        <field name="student_id" string="الطالب"/>
+                        <field name="company_id" string="جهة التدريب"/>
+                        <field name="application_id" string="طلب التدريب المرتبط"/>
+                    </group>
+
+                    <group string="مدة التدريب">
+                        <field name="start_date" string="تاريخ البداية"/>
+                        <field name="end_date" string="تاريخ النهاية"/>
+                        <field name="duration_days" string="المدة التي قضاها الطالب بالأيام"/>
+                    </group>
+
+                    <group string="الانقطاع أو المشكلة">
+                        <field name="interruption_reason" string="سبب الانقطاع أو الخروج من التدريب"/>
+                    </group>
+
+                    <notebook>
+                        <page string="التقارير المطلوبة">
+                            <field name="weekly_report_ids">
+                                <list editable="bottom">
+                                    <field name="week_number" string="رقم الأسبوع"/>
+                                    <field name="report_date" string="تاريخ التقرير"/>
+                                    <field name="content" string="محتوى التقرير"/>
+                                    <field name="attachment_filename" invisible="1"/>
+                                    <field name="attachment" filename="attachment_filename" string="ملف التقرير"/>
+                                    <field name="state" string="الحالة"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="الجهات البديلة عند حدوث مشكلة">
+                            <field name="alternative_company_ids">
+                                <list editable="bottom">
+                                    <field name="student_id" string="الطالب"/>
+                                    <field name="new_company_id" string="الجهة البديلة"/>
+                                    <field name="date_switched" string="تاريخ التحويل"/>
+                                    <field name="reason" string="سبب التغيير"/>
+                                    <field name="new_period_id" string="فترة التدريب الجديدة"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tadrib_training_period" model="ir.actions.act_window">
+        <field name="name">فترات التدريب</field>
+        <field name="res_model">tadrib.training.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
