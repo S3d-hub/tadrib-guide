@@ -2474,3 +2474,116 @@
         flex-direction: column;
     }
 }
+
+.tg_notification_center {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid #e7e2ee;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(42, 30, 70, 0.07);
+}
+
+.tg_notification_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.tg_notification_header h2 {
+    margin: 0;
+    color: #251c38;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.tg_notification_header p {
+    margin: 5px 0 0;
+    color: #776f82;
+}
+
+.tg_notification_live {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #e8f9ef;
+    color: #178b57;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.tg_notification_grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.tg_notification_card {
+    min-height: 135px;
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    padding: 18px !important;
+    text-align: right !important;
+    border: 1px solid #e7e2ee !important;
+    border-radius: 15px !important;
+    background: #ffffff !important;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.tg_notification_card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(42, 30, 70, 0.10);
+}
+
+.tg_notification_card > i {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 49px;
+    border-radius: 14px;
+    font-size: 21px;
+}
+
+.tg_notification_card div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.tg_notification_card .o_field_widget {
+    color: #251c38;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.tg_notification_card strong {
+    color: #302641;
+    font-size: 14px;
+}
+
+.tg_notification_card span {
+    margin-top: 5px;
+    color: #80788a;
+    font-size: 12px;
+}
+
+.tg_notification_orange > i { background: #fff2df; color: #d98213; }
+.tg_notification_blue > i { background: #e9f6ff; color: #1689cb; }
+.tg_notification_red > i { background: #ffecef; color: #c84652; }
+.tg_notification_purple > i { background: #eee8ff; color: #6946c7; }
+.tg_notification_green > i { background: #e8f9ef; color: #178b57; }
+
+@media (max-width: 1200px) {
+    .tg_notification_grid {
+        grid-template-columns: repeat(2, minmax(190px, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .tg_notification_grid {
+        grid-template-columns: 1fr;
+    }
+}

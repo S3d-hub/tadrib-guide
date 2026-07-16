@@ -17,3 +17,4 @@ from . import tadrib_section_hub
 from . import tadrib_main_hub
 from . import tadrib_final_features
 from . import tadrib_about_features
+from . import tadrib_notification_center
