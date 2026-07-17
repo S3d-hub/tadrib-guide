@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_training_period_final"
+            model="ir.actions.report">
+
+        <field name="name">Training Period Summary</field>
+        <field name="model">tadrib.training.period</field>
+        <field name="report_type">qweb-pdf</field>
+
+        <field name="report_name">
+            tadrib_guide.report_training_period_final_document
+        </field>
+
+        <field name="report_file">
+            tadrib_guide.report_training_period_final_document
+        </field>
+
+        <field name="binding_model_id"
+               ref="model_tadrib_training_period"/>
+
+        <field name="binding_type">report</field>
+
+        <field name="print_report_name">
+            'Training Period - %s' % (object.display_name)
+        </field>
+
+    </record>
+
+    <template id="report_training_period_final_document">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="o">
+
+                <t t-call="web.basic_layout">
+
+                    <div class="page"
+                         style="direction: rtl; text-align: right;">
+
+                        <h2 style="text-align: center;">
+                            ملخص فترة التدريب التعاوني
+                        </h2>
+
+                        <table class="table table-bordered"
+                               style="width: 100%; margin-top: 25px;">
+
+                            <tbody>
+
+                                <tr t-if="'student_id' in o._fields">
+                                    <th>الطالب</th>
+                                    <td>
+                                        <span t-field="o.student_id"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'company_id' in o._fields">
+                                    <th>جهة التدريب</th>
+                                    <td>
+                                        <span t-field="o.company_id"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'start_date' in o._fields">
+                                    <th>تاريخ البداية</th>
+                                    <td>
+                                        <span t-field="o.start_date"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'end_date' in o._fields">
+                                    <th>تاريخ النهاية</th>
+                                    <td>
+                                        <span t-field="o.end_date"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'state' in o._fields">
+                                    <th>حالة التدريب</th>
+                                    <td>
+                                        <span t-field="o.state"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'report_count' in o._fields">
+                                    <th>عدد التقارير</th>
+                                    <td>
+                                        <span t-field="o.report_count"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'missing_report_count' in o._fields">
+                                    <th>التقارير الناقصة</th>
+                                    <td>
+                                        <span t-field="o.missing_report_count"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-if="'progress' in o._fields">
+                                    <th>نسبة الإنجاز</th>
+                                    <td>
+                                        <span t-field="o.progress"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                        <div t-if="'notes' in o._fields and o.notes"
+                             style="margin-top: 20px;">
+
+                            <strong>ملاحظات:</strong>
+
+                            <p t-field="o.notes"/>
+
+                        </div>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

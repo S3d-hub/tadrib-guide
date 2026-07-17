@@ -18,3 +18,7 @@ from . import tadrib_main_hub
 from . import tadrib_final_features
 from . import tadrib_about_features
 from . import tadrib_notification_center
+
+from . import tadrib_application_eligibility
+
+from . import tadrib_deadline_alerts
